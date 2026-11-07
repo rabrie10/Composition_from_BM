@@ -1,0 +1,17 @@
+model,vs,dRMSE,t,p
+RFM formula,BMI + sex,-0.20605,-3.64769,0.00264
+RFM formula,Splines + sex int.,0.80707,15.13134,0.0
+BMI + sex,Splines + sex int.,1.01311,16.79394,0.0
+Linear,BMI + sex,-0.60316,-12.33275,0.0
+Linear,Splines + sex int.,0.40996,8.32719,0.0
+Linear + sex int.,BMI + sex,-0.75779,-13.07342,0.0
+Linear + sex int.,Splines + sex int.,0.25533,5.50431,8e-05
+Ridge + sex int.,BMI + sex,-0.75757,-13.13696,0.0
+Ridge + sex int.,Splines + sex int.,0.25554,5.55627,7e-05
+Lasso + sex int.,BMI + sex,-0.73484,-14.55665,0.0
+Lasso + sex int.,Splines + sex int.,0.27828,6.43939,2e-05
+Splines + sex int.,BMI + sex,-1.01311,-16.79394,0.0
+Random forest,BMI + sex,-0.88129,-19.71096,0.0
+Random forest,Splines + sex int.,0.13183,3.47371,0.00372
+Gradient boosting,BMI + sex,-0.8128,-13.7248,0.0
+Gradient boosting,Splines + sex int.,0.20031,4.87732,0.00024

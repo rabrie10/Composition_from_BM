@@ -1,0 +1,87 @@
+{
+  "data": {
+    "n_merged_all_ages": 5114,
+    "n_adults_valid_dxa": 2452,
+    "n_complete": 2403,
+    "n_dropped_missing": 49,
+    "n_female": 1245,
+    "n_male": 1158,
+    "n_alm": 2316,
+    "r_trunk_total": 0.953
+  },
+  "best_model": "Splines + sex int.",
+  "forward_selection": {
+    "first_pick_counts": {
+      "waist_cm": 15
+    },
+    "modal_order": [
+      "waist_cm",
+      "height_cm",
+      "hip_cm",
+      "weight_kg",
+      "arm_circ_cm",
+      "leg_len_cm",
+      "arm_len_cm"
+    ],
+    "second_pick_counts": {
+      "height_cm": 15
+    },
+    "third_pick_counts": {
+      "hip_cm": 15
+    }
+  },
+  "noise_break_even_cm": {
+    "Gradient boosting": null,
+    "Linear + sex int.": 4.288739324203661,
+    "Linear, noise-aware": null,
+    "RFM formula": 3.246200469411742,
+    "Random forest": null,
+    "Splines + sex int.": 3.666722420886951,
+    "Splines, noise-aware": null
+  },
+  "bland_altman": {
+    "BMI + sex": {
+      "bias": -0.001665687573342518,
+      "loa_low": -8.246406419200706,
+      "loa_high": 8.24307504405402,
+      "slope_resid_vs_true": 0.24015215691428035
+    },
+    "Splines + sex int.": {
+      "bias": -0.004497247388705473,
+      "loa_low": -6.266504719986986,
+      "loa_high": 6.2575102252095745,
+      "slope_resid_vs_true": 0.13857787836474725
+    }
+  },
+  "survey_weights": {
+    "unweighted_rmse": {
+      "BMI + sex": 4.205625351889611,
+      "RFM formula": 3.9998121617242974,
+      "Splines + sex int.": 3.194240094882713,
+      "Random forest": 3.3575105168331456
+    },
+    "weighted_rmse": {
+      "BMI + sex": 4.155775479411138,
+      "RFM formula": 3.96184488421804,
+      "Splines + sex int.": 3.1404994240612303,
+      "Random forest": 3.3460810807588253
+    },
+    "best_weighted_fit_weighted_rmse": 3.1954795170705395,
+    "best_weighted_fit_unweighted_rmse": 3.2614104394327867
+  },
+  "alm": {
+    "mean_kg": 22.221620250431776,
+    "best": "Splines + sex int.",
+    "dRMSE_vs_bmi": -1.48414898755253,
+    "p_vs_bmi": 2.0515171352352277e-14
+  },
+  "spline_alpha_full": 17.78279410038923,
+  "ethnicity_counts": {
+    "NH White": 737,
+    "NH Black": 460,
+    "NH Asian": 435,
+    "Mexican American": 384,
+    "Other Hispanic": 241,
+    "Other/multiracial": 146
+  }
+}

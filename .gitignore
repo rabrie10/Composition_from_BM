@@ -1,2 +1,9 @@
 data/
-docs/
+
+# LaTeX build by-products (PDFs stay tracked)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

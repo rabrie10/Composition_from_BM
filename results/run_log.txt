@@ -1,0 +1,110 @@
+Data: {'n_merged_all_ages': 5114, 'n_adults_valid_dxa': 2452, 'n_complete': 2403, 'n_dropped_missing': 49, 'n_female': 1245, 'n_male': 1158, 'n_alm': 2316, 'r_trunk_total': 0.953}
+
+[1] Model comparison (body fat %)
+  RFM formula            RMSE 3.997
+  BMI + sex              RMSE 4.203
+  Linear                 RMSE 3.600
+  Linear + sex int.      RMSE 3.445
+  Ridge + sex int.       RMSE 3.446
+  Lasso + sex int.       RMSE 3.468
+  Splines + sex int.     RMSE 3.190
+  Random forest          RMSE 3.322
+  Gradient boosting      RMSE 3.390
+                 model                  vs   dRMSE        t       p
+0          RFM formula           BMI + sex -0.2060  -3.6477  0.0026
+1          RFM formula  Splines + sex int.  0.8071  15.1313  0.0000
+2            BMI + sex  Splines + sex int.  1.0131  16.7939  0.0000
+3               Linear           BMI + sex -0.6032 -12.3327  0.0000
+4               Linear  Splines + sex int.  0.4100   8.3272  0.0000
+5    Linear + sex int.           BMI + sex -0.7578 -13.0734  0.0000
+6    Linear + sex int.  Splines + sex int.  0.2553   5.5043  0.0001
+7     Ridge + sex int.           BMI + sex -0.7576 -13.1370  0.0000
+8     Ridge + sex int.  Splines + sex int.  0.2555   5.5563  0.0001
+9     Lasso + sex int.           BMI + sex -0.7348 -14.5567  0.0000
+10    Lasso + sex int.  Splines + sex int.  0.2783   6.4394  0.0000
+11  Splines + sex int.           BMI + sex -1.0131 -16.7939  0.0000
+12       Random forest           BMI + sex -0.8813 -19.7110  0.0000
+13       Random forest  Splines + sex int.  0.1318   3.4737  0.0037
+14   Gradient boosting           BMI + sex -0.8128 -13.7248  0.0000
+15   Gradient boosting  Splines + sex int.  0.2003   4.8773  0.0002
+  figure: fig_model_comparison
+
+[2] Spline knots sensitivity
+  3 knots                RMSE 3.190
+  4 knots                RMSE 3.180
+  5 knots                RMSE 3.190
+  6 knots                RMSE 3.206
+  8 knots                RMSE 3.246
+  10 knots               RMSE 3.628
+
+[3] Nested forward selection
+                 model  k   mean    std
+0    Linear + sex int.  0  6.349  0.218
+1    Linear + sex int.  1  3.872  0.161
+2    Linear + sex int.  2  3.737  0.176
+3    Linear + sex int.  3  3.604  0.136
+4    Linear + sex int.  4  3.488  0.131
+5    Linear + sex int.  5  3.458  0.123
+6    Linear + sex int.  6  3.445  0.125
+7    Linear + sex int.  7  3.445  0.125
+8   Splines + sex int.  0  6.356  0.216
+9   Splines + sex int.  1  3.648  0.159
+10  Splines + sex int.  2  3.525  0.162
+11  Splines + sex int.  3  3.347  0.124
+12  Splines + sex int.  4  3.199  0.093
+13  Splines + sex int.  5  3.177  0.098
+14  Splines + sex int.  6  3.183  0.094
+15  Splines + sex int.  7  3.190  0.097
+orders: ['waist_cm', 'height_cm', 'hip_cm', 'weight_kg', 'arm_circ_cm', 'leg_len_cm', 'arm_len_cm'] {'waist_cm': 15}
+  figure: fig_forward_selection
+
+[4] Noise robustness
+model  BMI + sex  Gradient boosting  Linear + sex int.  Linear, noise-aware  RFM formula  Random forest  Splines + sex int.  Splines, noise-aware
+sd                                                                                                                                               
+0.0         4.20               3.40               3.45                 3.47         4.00           3.36                3.19                  3.23
+0.5         4.20               3.42               3.46                 3.48         4.00           3.36                3.21                  3.23
+1.0         4.21               3.45               3.49                 3.50         4.02           3.38                3.25                  3.26
+1.5         4.21               3.51               3.55                 3.53         4.04           3.41                3.36                  3.31
+2.0         4.21               3.57               3.61                 3.57         4.07           3.45                3.45                  3.35
+2.5         4.21               3.61               3.70                 3.62         4.12           3.48                3.58                  3.43
+3.0         4.21               3.74               3.85                 3.71         4.18           3.56                3.83                  3.54
+3.5         4.21               3.82               3.98                 3.79         4.25           3.63                4.11                  3.67
+4.0         4.22               3.91               4.12                 3.88         4.33           3.69                4.42                  3.83
+5.0         4.22               4.13               4.47                 4.11         4.54           3.82                5.04                  4.19
+break-even: {'Gradient boosting': None, 'Linear + sex int.': 4.288739324203661, 'Linear, noise-aware': None, 'RFM formula': 3.246200469411742, 'Random forest': None, 'Splines + sex int.': 3.666722420886951, 'Splines, noise-aware': None}
+  figure: fig_noise_robustness
+
+[5] Out-of-fold error analysis
+model                        BMI + sex  Splines + sex int.
+variable  group                                           
+age_group 18-29                   4.41                3.08
+          30-44                   4.14                3.26
+          45-59                   4.08                3.23
+bmi_class 25-30                   4.22                3.21
+          <25                     4.71                3.42
+          >=30                    3.70                2.97
+ethnicity Mexican American        3.64                2.87
+          NH Asian                4.19                3.47
+          NH Black                4.72                3.17
+          NH White                4.21                3.16
+          Other Hispanic          4.18                3.42
+          Other/multiracial       3.91                3.02
+sex       Female                  4.22                3.29
+          Male                    4.20                3.09
+  figure: fig_bland_altman
+weights: {'unweighted_rmse': {'BMI + sex': 4.205625351889611, 'RFM formula': 3.9998121617242974, 'Splines + sex int.': 3.194240094882713, 'Random forest': 3.3575105168331456}, 'weighted_rmse': {'BMI + sex': 4.155775479411138, 'RFM formula': 3.96184488421804, 'Splines + sex int.': 3.1404994240612303, 'Random forest': 3.3460810807588253}, 'best_weighted_fit_weighted_rmse': 3.1954795170705395, 'best_weighted_fit_unweighted_rmse': 3.2614104394327867}
+
+[6] Appendicular lean mass
+  BMI + sex              RMSE 3.028
+  Linear                 RMSE 1.646
+  Linear + sex int.      RMSE 1.552
+  Ridge + sex int.       RMSE 1.553
+  Lasso + sex int.       RMSE 1.560
+  Splines + sex int.     RMSE 1.544
+  Random forest          RMSE 1.825
+  Gradient boosting      RMSE 1.747
+
+[7] Spline shape functions
+  figure: fig_spline_shapes
+
+Done. Results in C:\Users\welde\Desktop\School\Oslomet\høst2026\ACIT4510-Statical\Composition_from_BM\results

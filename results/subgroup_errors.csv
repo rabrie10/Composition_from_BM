@@ -1,0 +1,29 @@
+variable,group,model,n,RMSE,bias
+sex,Female,BMI + sex,1245.0,4.215,0.0
+sex,Female,Splines + sex int.,1245.0,3.291,0.014
+sex,Male,BMI + sex,1158.0,4.195,-0.003
+sex,Male,Splines + sex int.,1158.0,3.087,-0.024
+ethnicity,Mexican American,BMI + sex,384.0,3.64,0.548
+ethnicity,Mexican American,Splines + sex int.,384.0,2.868,-0.176
+ethnicity,NH Asian,BMI + sex,435.0,4.188,1.656
+ethnicity,NH Asian,Splines + sex int.,435.0,3.466,1.343
+ethnicity,NH Black,BMI + sex,460.0,4.719,-1.848
+ethnicity,NH Black,Splines + sex int.,460.0,3.168,-0.574
+ethnicity,NH White,BMI + sex,737.0,4.215,-0.049
+ethnicity,NH White,Splines + sex int.,737.0,3.161,-0.201
+ethnicity,Other Hispanic,BMI + sex,241.0,4.183,-0.086
+ethnicity,Other Hispanic,Splines + sex int.,241.0,3.423,-0.64
+ethnicity,Other/multiracial,BMI + sex,146.0,3.914,-0.188
+ethnicity,Other/multiracial,Splines + sex int.,146.0,3.021,0.268
+bmi_class,25-30,BMI + sex,748.0,4.215,1.212
+bmi_class,25-30,Splines + sex int.,748.0,3.21,0.142
+bmi_class,<25,BMI + sex,768.0,4.71,-1.053
+bmi_class,<25,Splines + sex int.,768.0,3.421,-0.07
+bmi_class,>=30,BMI + sex,887.0,3.705,-0.115
+bmi_class,>=30,Splines + sex int.,887.0,2.97,-0.072
+age_group,18-29,BMI + sex,740.0,4.41,-0.815
+age_group,18-29,Splines + sex int.,740.0,3.078,-0.018
+age_group,30-44,BMI + sex,796.0,4.145,-0.197
+age_group,30-44,Splines + sex int.,796.0,3.26,0.022
+age_group,45-59,BMI + sex,867.0,4.08,0.872
+age_group,45-59,Splines + sex int.,867.0,3.23,-0.017
