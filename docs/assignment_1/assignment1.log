@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.3.2)  7 NOV 2026 22:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.3.2)  7 NOV 2026 22:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -654,11 +654,11 @@ Package rerunfilecheck Info: File `assignment1.out' has not changed.
 (rerunfilecheck)             Checksum: 3AEC983EC61E7531D8AD429114A17648;726.
  ) 
 Here is how much of TeX's memory you used:
- 14819 strings out of 467875
- 238633 string characters out of 5418464
- 715753 words of memory out of 5000000
+ 14821 strings out of 467875
+ 238655 string characters out of 5418464
+ 715812 words of memory out of 5000000
  43401 multiletter control sequences out of 15000+600000
- 694751 words of font info for 125 fonts, out of 8000000 for 9000
+ 694834 words of font info for 126 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,10n,79p,1010b,646s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/welde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
@@ -675,12 +675,13 @@ rs/welde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users
 elde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/w
 elde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/we
 lde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/we
-lde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/we
-lde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/wel
-de/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
-Output written on assignment1.pdf (2 pages, 602633 bytes).
+lde/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/wel
+de/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/wel
+de/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/weld
+e/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
+Output written on assignment1.pdf (2 pages, 605947 bytes).
 PDF statistics:
- 153 PDF objects out of 1000 (max. 8388607)
+ 158 PDF objects out of 1000 (max. 8388607)
  14 named destinations out of 1000 (max. 500000)
  38456 words of extra memory for PDF output out of 42996 (max. 10000000)
 

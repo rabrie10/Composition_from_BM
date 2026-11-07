@@ -100,7 +100,7 @@ Derived    & \texttt{BMXBMI} & Body mass index (used only in the baseline) & kg/
 
 Other available data include regional fat and lean mass, ethnicity, physical activity
 (\texttt{PAQ\_J}) and survey weights. Trunk fat percentage is excluded because it is
-almost identical to the target ($r\approx1.0$), causing target leakage.
+almost identical to the target ($r=0.95$), causing target leakage.
 
 % =====================================================================
 \section{Descriptive statistics and visualisation}
@@ -108,7 +108,7 @@ almost identical to the target ($r\approx1.0$), causing target leakage.
 \begin{table}[h]
 \centering
 \small
-\caption{Summary statistics by sex, mean (SD).}
+\caption{Summary statistics by sex, mean (SD). $^{*}$Complete limb scans only ($n=1223$ women, 1140 men).}
 \label{tab:summary}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -120,7 +120,7 @@ Weight (kg)            & 74.5 (20.2) & 86.0 (19.5) \\
 BMI (kg/m$^2$)         & 28.9 (7.5) & 28.6 (6.0) \\
 Waist (cm)             & 94.3 (17.0) & 98.1 (15.7) \\
 Body fat, DXA (\%)     & 38.7 (6.6) & 27.3 (6.4) \\
-Appendicular lean (kg) & 17.5 (4.8) & 26.3 (5.7) \\
+Appendicular lean (kg)$^{*}$ & 18.0 (4.1) & 26.7 (5.0) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -168,8 +168,8 @@ random forest and gradient boosting.
 
 Repeated 5-fold cross-validation will report RMSE, MAE and $R^2$, with penalties
 selected by inner CV. We test improvement over BMI, the minimum measurements needed,
-and robustness to simulated phone-scan error. Preliminary RMSE is 3.32 percentage
-points for random forest versus 4.20 for BMI with sex.
+and robustness to simulated phone-scan error. Preliminary RMSE is 3.19 percentage
+points for splines with sex interactions and 3.32 for random forest, versus 4.20 for BMI with sex.
 
 Limitations are the cross-sectional U.S.\ sample, ages 18--59, and no survey weighting.
 
