@@ -55,7 +55,7 @@
   roghe3681\@oslomet.no \
   #text(size: 9.5pt)[Statistical Learning (ACIT4510), Master in Applied Computer and Information Technology, OsloMet]
   #v(6pt)
-  #text(size: 9.5pt)[#datetime.today().display("[month repr:long] [day padding:none], [year]")]
+  
 ]
 
 // =====================================================================
@@ -84,18 +84,18 @@
 // =====================================================================
 = Introduction
 // =====================================================================
-BMI ($"weight" \/ "height"^2$) is the standard screening measure for adiposity, but it does not
-distinguish fat mass from muscle and bone. Two people with the same BMI can differ by more than 10 pp in body fat,
-and the relationship depends strongly on sex (@fig-scatter). This matters because the health risks associated with
-obesity are driven by excess fat, and in particular by fat stored around the abdomen, not by body weight as such.
-A muscular person can be labelled overweight by BMI, while a person with a "normal" BMI can still carry a high
-proportion of body fat and go unnoticed. A better estimate of body fat from cheap measurements would therefore be
-useful both for individuals following their own health and for screening at scale.
+Body mass index (BMI, $"weight" \/ "height"^2$) is the most widely used measure for diagnosing obesity~@romero, but it
+cannot tell fat from muscle and bone. In the data used here, two people with the same BMI can differ by more than
+10 percentage points (pp) in body fat, and the relationship depends strongly on sex (@fig-scatter). This matters
+because it is body fat, not weight, that is linked to health risk. A high body fat percentage is associated with
+higher mortality~@rfm, and waist circumference, a simple marker of abdominal fat, predicts illness and death beyond
+what BMI explains~@ross. BMI also misses many people at risk: in a large U.S. sample, the usual obesity cut-off of
+BMI~$>= 30$ missed more than half of the people with excess body fat~@romero.
 
-Dual-energy X-ray absorptiometry (DXA) measures fat and lean mass accurately, but it requires a clinic, a scanner
-and a small radiation dose. For a consumer fitness application, the practical question is whether a handful of body
-measurements, of the kind a smartphone body scan could estimate, can recover most of what DXA measures.
-This report addresses three research questions:
+Dual-energy X-ray absorptiometry (DXA) is the most widely accepted method for measuring body composition and uses a
+very low radiation dose~@nhanesdxa, but it requires a clinic and a scanner. For a consumer fitness application, the
+practical question is whether a few body measurements, of the kind a smartphone body scan could estimate, can
+recover most of what DXA measures. This report addresses three research questions:
 
 #enum(
   numbering: n => [*RQ#n*],
@@ -116,19 +116,17 @@ I use the 2017--2018 cycle of the U.S. National Health and Nutrition Examination
 Three public files are joined on the participant identifier `SEQN`: `DEMO_J` (demographics and
 survey weights), `BMX_J` (body measures taken by trained staff) and `DXX_J` (whole-body DXA).
 DXA was offered to participants aged 8--59, excluding pregnant participants and people above the scanner's
-weight or height limits. Of the 5114 participants with a DXA record, 2452 adults aged 18--59 had a valid total body
+weight or height limits~@nhanesdxa. Of the 5114 participants with a DXA record, 2452 adults aged 18--59 had a valid total body
 fat value. A further 49 (2.0%) were missing at least one body measurement, leaving $n = 2403$ complete cases
 (1245 women, 1158 men) for all models. Appendicular lean mass (ALM) is the sum of the four limb lean masses. It is
 treated as missing if any limb value is missing, which leaves $n = 2316$ for that target.
 
-#para[Why this dataset.] Answering the research questions requires the same people to have both simple body
-measurements and a reference measurement of body composition, and few datasets offer that at scale. NHANES fits
-these needs well. DXA is the accepted reference method for whole-body fat and lean mass, the body measurements were
-taken by trained staff following a standard protocol, and the sample is large and covers a broad range of body
-sizes, ages and ethnic groups. The data are also public, so every result in this report can be reproduced. I use
-a single survey cycle so that all measurements follow the same protocol, and restrict the sample to adults
-(18--59), the intended users of a fitness application and the upper age limit for DXA in NHANES. The main
-drawbacks, a U.S.-only population and the absence of anyone over 59, are discussed under limitations.
+#para[Why this dataset.] The research questions need the same people to have both simple body measurements and a
+trusted measurement of body composition. NHANES provides both: DXA is the most widely accepted method for measuring
+body composition~@nhanesdxa, and the body measurements were taken by trained staff following one standard
+protocol~@nhanes. The sample is large, covers a wide range of body sizes, ages and ethnic groups, and is public, so
+the results can be reproduced. I use a single survey cycle so that all measurements follow the same protocol, and
+only adults aged 18--59, because adults are the intended users and 59 is the upper age limit for DXA in NHANES.
 
 == Variables
 The *target* is DXA total body fat percentage (`DXDTOPF`). The *predictors* are sex,
@@ -165,7 +163,7 @@ analysis sample.
 
 An exploratory analysis of the sample showed two features that shape the modelling. First, the body
 measurements are strongly collinear with each other (pairwise $r approx 0.8$--$0.9$ among weight, BMI, waist, hip and arm
-circumference), so coefficient-level interpretation of a linear model is fragile and penalisation is helpful.
+circumference), so the individual coefficients of a linear model are unstable and a penalty (ridge or lasso) may help.
 Second, the measurement--fat relationship differs by sex in both level and slope, and the BMI relationship is curved.
 This motivates sex interactions and non-linear terms.
 
@@ -177,7 +175,7 @@ Let $bold(x)$ be the vector of age and the seven measurements and $m in {0, 1}$ 
 I compared the following models.
 
 - *RFM formula* (no fitting): $"RFM" = 64 - 20 ("height" \/ "waist") + 12 dot "female"$,
-  published by Woolcott and Bergman~@rfm from earlier NHANES cycles.
+  published by Woolcott and Bergman~@rfm, who developed it on NHANES 1999--2004 and validated it on NHANES 2005--2006.
 - *BMI + sex*: ordinary least squares (OLS) on BMI and sex. This is what a bathroom scale and a height measurement can give.
 - *Linear*: OLS on all main effects.
 - *Linear + sex interactions*: $f(bold(x), m) = beta_0 + gamma m + bold(beta)^top bold(x) + bold(delta)^top (m bold(x))$.
@@ -195,31 +193,28 @@ I compared the following models.
 The tree-model settings were fixed in advance, not tuned on the evaluation folds. All models were implemented in
 scikit-learn~@sklearn.
 
-#para[Why these models.] The models form a ladder of increasing flexibility, so that each step tests one
-specific idea. The two baselines answer whether body measurements add anything to what is already used in practice.
-The linear model tests whether the measurements carry information beyond BMI; the sex interactions test the
-different slopes seen for men and women; ridge and lasso test whether the strong collinearity hurts prediction;
-and the spline model tests whether the curvature seen in the exploratory analysis matters. Random forest and
-gradient boosting are included as flexible "black-box" references. They find non-linearities and interactions
-automatically, without the analyst specifying them, so if the spline model had missed an important structure, the
-tree ensembles would be expected to beat it. The spline model was chosen over a deep or kernel-based method because
-it stays interpretable: each input has one curve per sex that can be plotted and checked for plausibility.
+#para[Why these models.] The models go from simple to flexible, and each step tests one idea. The two baselines
+show what is possible without extra measurements. The linear model tests whether the measurements add information
+beyond BMI, the sex interactions test whether men and women need different slopes, ridge and lasso test whether
+the strong collinearity hurts prediction, and the splines test whether the curvature matters. Random forest and
+gradient boosting find non-linear effects and interactions on their own, so they serve as a check: if the spline
+model had missed something important, they should beat it. I preferred splines to less transparent methods such as
+neural networks because each input gets one curve per sex that can be plotted and checked.
 
 #para[A numerical pitfall.] An early version of the spline model used equally spaced knots. Its error was
-erratic (RMSE up to 58~pp in one fold). Weight and waist are right-skewed, so the outermost basis functions were
-supported by almost no participants and were nearly constant within a training fold. Standardising these columns
-divides by a near-zero SD, so a test participant in the tail received an extreme feature value. Placing knots at
+erratic (RMSE up to 58~pp in one fold). Weight and waist are right-skewed, so the outermost basis functions
+covered almost no participants and were nearly constant within a training fold. Standardising such a column
+divides by an SD close to zero, so a test participant in the tail received an extreme feature value. Placing knots at
 quantiles and dropping the redundant intercept basis removed the problem (@sec-sens).
 
 == Evaluation
 Performance is estimated with 5-fold cross-validation repeated 3 times (15 train/test splits, identical for all
 models). I report the mean RMSE, mean absolute error (MAE) and $R^2$ across folds, with the across-fold SD.
-RMSE is the main measure because it is in the same unit as the target (percentage points of body fat), so it can be
-read directly as the typical size of an error a user would see, and because it penalises large errors more than
-MAE does. Repeated CV was used instead of a single train/test split because, with $n = 2403$, a single split
-gives a noisy estimate, and the 15 folds also provide the paired differences needed for significance tests. Because CV
-folds share training data, a naive paired $t$-test over folds is anti-conservative. Model differences are therefore
-tested with the corrected resampled $t$-test of Nadeau and Bengio~@nadeau, which inflates the variance of the
+RMSE is the main measure because it is in the same unit as the target (pp of body fat) and penalises large errors
+more than MAE does. I used repeated CV instead of a single train/test split because one split of $n = 2403$ gives a
+noisy estimate, and the 15 folds provide paired differences for significance tests. CV folds share training data,
+so an ordinary paired $t$-test over folds gives $p$-values that are too small. Model differences are therefore
+tested with the corrected resampled $t$-test of Nadeau and Bengio~@nadeau, which increases the variance of the
 mean fold difference $overline(d)$ by the test/train ratio:
 $t = overline(d) \/ sqrt((1\/J + n_"test" \/ n_"train") s_d^2)$ with $J = 15$ and $J - 1$ degrees of freedom.
 
@@ -227,10 +222,10 @@ $t = overline(d) \/ sqrt((1\/J + n_"test" \/ n_"train") s_d^2)$ with $J = 15$ an
 Greedy forward selection over the seven measurements, with sex and age always included because they are free to
 ask, was run _nested_: inside each of the 15 outer training folds, the next measurement was chosen by inner 5-fold CV
 of the linear-interaction model. The resulting subsets were then refitted (linear and spline models) and scored on the
-outer test fold. This avoids the optimistic bias of selecting variables and scoring them on the same data.
+outer test fold. Selecting variables and scoring them on the same data would make the error look too small~@esl; nesting avoids this.
 
 == Robustness to measurement error (RQ3)
-NHANES measurements were taken with a tape measure by trained staff, and a phone scan will be noisier. Models were trained on
+A phone scan is expected to be noisier than the staff measurements in NHANES. Models were trained on
 clean training folds and tested on folds where Gaussian noise with SD $sigma in [0, 5]$~cm was added to the
 circumferences and lengths. Height received noise with SD $sigma \/ 3$, and weight none, on the assumption that the user types it in. Each level was
 repeated five times per fold. I also tested _noise-aware training_, which adds $sigma = 2$~cm noise to three
@@ -272,14 +267,14 @@ prediction rather than population estimates. As a sensitivity analysis I compute
 
 @tab-models and @fig-models show a clear ordering. All models that use the body measurements beat
 both baselines ($p < 10^(-4)$). The fixed RFM formula is better than refitted BMI + sex ($-0.21$~pp, $p = 0.003$), which
-confirms that waist relative to height carries more information than weight relative to height. Allowing separate slopes by sex
-improves the linear model from 3.60 to 3.45~pp. Ridge and lasso do not improve on OLS ($n >> p$, so there is little
-variance to remove), though they stabilise the coefficients. The spline model is best overall at 3.19~pp: 1.01~pp (24%) better than
+agrees with Woolcott and Bergman~@rfm: waist relative to height says more about body fat than weight relative to height. Allowing separate slopes by sex
+improves the linear model from 3.60 to 3.45~pp. Ridge and lasso do not improve on OLS: with $n >> p$ there is little
+variance to remove. The spline model is best overall at 3.19~pp: 1.01~pp (24%) better than
 BMI, 0.81~pp (20%) better than RFM, and significantly better than random forest ($-0.13$~pp, $p = 0.004$) and gradient
 boosting ($-0.20$~pp, $p = 0.0002$). It also has the smallest variability across folds. The relationship between body
 measurements and body fat is therefore well described by _smooth, additive, sex-specific_ effects. The extra
-flexibility of tree ensembles to capture interactions does not pay off, and their piecewise-constant fits lose
-accuracy in this smooth problem.
+flexibility of the tree ensembles does not pay off here, probably because their step-shaped fits approximate smooth
+curves poorly.
 
 #figure(
   image("figures/fig_model_comparison.png", width: 72%),
@@ -290,8 +285,8 @@ accuracy in this smooth problem.
 the other inputs held at their sex-specific medians. Waist has the largest effect. In men body fat rises steeply and almost linearly over
 the whole waist range, whereas in women the curve flattens above about 100~cm. Given waist, hip still adds fat in both
 sexes. _Holding the circumferences fixed_, heavier people have _lower_ predicted body fat: at a given waist and hip, extra
-weight is mostly lean mass. This conditional effect is the reverse of the marginal one and shows why weight alone (and
-hence BMI) confounds fat with muscle. Because the inputs are collinear, these curves should be read as conditional
+weight is mostly lean mass. Taken alone, weight rises with body fat, so this reversal shows why weight (and
+hence BMI) mixes up fat and muscle. Because the inputs are collinear, these curves should be read as conditional
 effects within the observed data, not as causal effects.
 
 #figure(
@@ -320,7 +315,7 @@ weight that the user types in.
 
 == Robustness to measurement error (RQ3)
 @fig-noise shows test RMSE as simulated error grows. Among models trained on clean data, the spline model
-stays the most accurate up to $sigma approx 2$~cm, where it meets the random forest. It is, however, the most sensitive to error: its smooth curves extrapolate the noise, and its
+stays the most accurate up to $sigma approx 2$~cm, where it meets the random forest. It is, however, the most sensitive to error: its steep curves turn input noise directly into prediction error, and its
 RMSE reaches the BMI baseline at $sigma approx 3.7$~cm. The linear model breaks even at 4.3~cm and the RFM formula already at 3.2~cm.
 The random forest degrades slowly: it predicts by averaging training outcomes, so its predictions are bounded, and it
 never falls behind BMI within 5~cm (3.82~pp at $sigma = 5$). Noise-aware training gives the spline model similar robustness
@@ -380,15 +375,14 @@ value is 0.14 versus 0.24.
 
 @tab-sub shows that the spline model reduces error in every subgroup. It also removes most of the
 systematic biases of BMI: the BMI model over-predicts fat in people with BMI $< 25$ and in young adults, and under-predicts in the
-overweight group and in people aged 45--59. These biases are corrected because the measurements and age capture body shape and the
-age-related shift from lean to fat mass. Ethnicity, which is not an input, is only partly corrected. The bias for
+overweight group and in people aged 45--59. The spline model corrects these because it sees body shape and age directly. Ethnicity, which is not an input, is only partly corrected. The bias for
 non-Hispanic Black participants shrinks from $-1.85$ to $-0.57$~pp, but non-Hispanic Asian participants remain
-under-predicted by 1.34~pp and have the highest RMSE (3.47). This agrees with the known finding that Asian adults
-have more body fat at a given BMI and body size~@deurenberg. A deployed model should either be calibrated per
+under-predicted by 1.34~pp and have the highest RMSE (3.47). This agrees with a review that found Asian populations to have
+3--5~pp more body fat than Caucasians at the same BMI~@deurenberg. A deployed model should either be calibrated per
 population or be validated on the target population.
 
 #para[Survey weights.] Weighting the evaluation by the MEC exam weights barely changes the picture
-(weighted RMSE 3.14 for splines vs. 4.16 for BMI + sex, compared with 3.19 vs. 4.21 unweighted). Refitting the spline model with survey weights did
+(weighted RMSE 3.14 for splines vs. 4.16 for BMI + sex, compared with 3.19 vs. 4.21 unweighted on the same out-of-fold predictions). Refitting the spline model with survey weights did
 not improve the weighted error (3.20). The unweighted model is therefore adequate for prediction.
 
 == Secondary target: appendicular lean mass
@@ -421,25 +415,25 @@ suggests the relationship between limb lean mass and size is close to linear, an
   described in @sec-models, because outer basis functions again have very few observations.
 - *Penalty:* the ridge penalty chosen for the spline model on the full data was $alpha approx 18$. The model is
   lightly regularised, as expected with $n = 2403$ and about 100 basis columns (6 per variable for 8 variables, plus sex and their sex interactions).
-- *Survey weights:* see above. They do not change any conclusion.
 
 // =====================================================================
 = Discussion
 // =====================================================================
 #para[Answers to the research questions.]
-*RQ1:* body measurements predict DXA body fat with an RMSE of 3.2~pp ($R^2 = 0.86$), a 24% reduction compared with BMI
-and 20% compared with RFM. The best model is a penalised additive spline model with sex-specific curves, which is both more
-accurate and more interpretable than random forest or boosting. *RQ2:* four inputs (waist, height, hip and weight) are
-enough, and waist is by far the most important. *RQ3:* the gain over BMI survives measurement error up to about 3.7~cm
-SD for the standard spline model. With noise-aware training, or with a random forest, it survives beyond 5~cm.
+*RQ1:* body measurements cut the error of BMI by 24% and of RFM by 20%. The best model is an additive spline model
+with sex-specific curves, which is also easier to interpret than random forest or boosting. *RQ2:* four inputs
+(waist, height, hip and weight) are enough, and waist is by far the most important. *RQ3:* the standard spline
+model stays ahead of BMI up to about 3.7~cm of measurement error. With noise-aware training, or a random forest,
+the gain lasts beyond 5~cm.
 
-#para[Bias--variance perspective.] The results line up with the bias--variance trade-off. The BMI model is
+#para[Bias--variance perspective.] The results fit the bias--variance trade-off~@esl. The BMI model is
 heavily biased: it misses the sex-specific slopes, the waist information and the curvature. Sex interactions remove
-part of this bias, and splines remove most of the rest, at little cost in variance thanks to the ridge penalty and large $n$.
-Tree ensembles are flexible enough, but they spend their flexibility on interactions that are not needed. Under input noise the
-picture flips. The spline model's low bias comes from steep, smooth curves that pass noise straight through to the prediction,
-whereas averaging-based forests are biased towards the mean but stable. Noise-aware training is a form of
-regularisation (closely related to ridge for linear models) that buys this stability back.
+part of this bias and splines most of the rest, at little cost in variance thanks to the ridge penalty and the large
+sample. The tree ensembles are flexible enough, but they seem to spend that flexibility on interactions that are not
+needed. Under input noise the picture flips. The spline model's steep curves pass noise straight through to the
+prediction, whereas a forest, which averages training outcomes, is pulled towards the mean but stable. Noise-aware
+training acts as regularisation: adding noise to the inputs during training is closely related to a ridge-type
+penalty~@bishop.
 
 #para[Limitations.]
 - _Population:_ cross-sectional U.S. data, ages 18--59, and excluding very heavy people (DXA limits). The
@@ -448,26 +442,25 @@ regularisation (closely related to ridge for linear models) that buys this stabi
 - _Measurement source:_ predictors were taken by trained staff. My noise model (independent Gaussian error) is a
   simplification. Real phone-scan errors may be biased or correlated across measurements, for example from posture and
   clothing.
-- _Reference standard:_ DXA is itself an estimate with its own error of about 1--2~pp, which bounds the
-  attainable RMSE from below.
+- _Reference standard:_ DXA is itself an estimate, not a direct measurement of fat. NHANES, for example, applies a
+  correction to the scanner's fat and lean values~@nhanesdxa. Part of the remaining 3.2~pp error is therefore error
+  in the target, not in the model.
 - _Validation:_ all estimates are internal (cross-validated within one survey cycle). An external test on
   another NHANES cycle, or on phone-scan data, is the natural next step.
 
 #para[What I would do differently, and future work.]
-- _Catch numerical problems earlier._ The unstable spline model with equally spaced knots was found only because
-  its fold errors were erratic. Checking how many observations support each basis function before fitting would
-  have revealed the problem at once, and is a simple check I would now always run for spline bases.
-- _Use a dedicated GAM._ The spline model here is ridge regression on a B-spline basis with one shared penalty.
-  A proper GAM with a separate smoothing penalty for each curve, chosen by REML or GCV~@wood, would let smooth
-  inputs stay smooth and wiggly inputs bend, and would give confidence bands for the curves in @fig-shapes.
+- _Catch numerical problems earlier._ The unstable spline model was found only because its fold errors were erratic.
+  Counting the observations behind each basis function before fitting would have shown the problem at once.
+- _Use a dedicated GAM._ The spline model uses one shared ridge penalty. A GAM with a separate smoothing penalty for
+  each curve~@wood would let each curve be as smooth or as flexible as the data support, and would give confidence
+  bands for the curves in @fig-shapes.
 - _External validation._ Fitting on one NHANES cycle and testing on another would show whether the accuracy holds
-  over time, and a small study with real phone-scan measurements would replace the simulated noise with real errors.
-- _A more realistic noise model._ Phone-scan errors are likely correlated across measurements (a loose shirt
-  inflates waist and hip together) and may be biased. Simulating correlated and biased errors, or training directly
-  on paired scan/tape data, would give a more honest robustness estimate.
+  over time. A small study with real phone-scan measurements would replace the simulated noise with real errors.
+- _A more realistic noise model._ Phone-scan errors are probably correlated across measurements (a loose shirt
+  inflates waist and hip together) and may be biased. Simulating such errors would give a more honest estimate.
 - _Address the population bias._ The under-prediction for Asian participants could be reduced by adding ethnicity as
-  an input or by calibrating per population, though including ethnicity raises its own questions of fairness and
-  self-reporting that would need to be weighed.
+  an input or by calibrating per population. Using ethnicity as an input raises fairness questions that would need
+  to be considered first.
 
 // =====================================================================
 = Conclusion
@@ -476,7 +469,7 @@ Simple body measurements capture most of what BMI misses about body composition.
 using waist, height, hip and weight predicts DXA body fat to within about 3.2 percentage points and appendicular lean mass to
 within about 1.5~kg. For a phone-scan fitness application the key requirement is measurement precision. Circumferences
 should be estimated with an error of about 2~cm or better, or the model should be trained with noise augmentation so that it
-degrades gracefully. The approach should also be checked for population-specific bias before it is deployed.
+loses accuracy slowly. The approach should also be checked for population-specific bias before it is deployed.
 
 #para[Reproducibility.] All results come from `src/final_analysis.py`, which reads the raw NHANES
 `.xpt` files and writes every table to `results/` and every figure to `docs/final_report/figures/`.
