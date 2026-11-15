@@ -1,9 +1,23 @@
+# Raw and processed data (download from CDC, see README)
 data/
 
-# LaTeX build by-products (PDFs stay tracked)
-*.aux
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.synctex.gz
+# Report, proposal and working notes (not needed to reproduce the results)
+docs/
+Claude outputs/
+
+# Preliminary modelling notebook and its figures (replaced by src/final_analysis.py)
+notebooks/02_nhanes_modelling.ipynb
+notebooks/figures/fig4_*.png
+notebooks/figures/fig5_*.png
+notebooks/figures/fig6_*.png
+notebooks/figures/fig7_*.png
+notebooks/figures/fig8_*.png
+
+# Python and editor files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.claude/
